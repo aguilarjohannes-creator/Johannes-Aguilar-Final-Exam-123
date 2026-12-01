@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentHub - Student Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="topbar">
+        <div class="brand-mark">SH</div>
+
+        <div>
+            <h1>StudentHub</h1>
+            <p>Student Information Management System</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard heading -->
+        <section class="intro">
+            <div>
+                <p class="eyebrow">STUDENT RECORDS</p>
+                <h2>Manage your students</h2>
+                <p class="subtitle">
+                    Add, view, update and delete student information.
+                </p>
+            </div>
+
+            <div class="record-count">
+                <span id="totalCount">0</span>
+                <small>Records</small>
+            </div>
+        </section>
+
+        <!-- Message area -->
+        <div id="message"
+             class="message hidden"
+             role="status">
+        </div>
+
+        <!-- Student form -->
+        <section class="panel form-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3 id="formTitle">Add a student</h3>
+                    <p>Fill in the student information below.</p>
+                </div>
+
+                <span class="tag">CRUD FORM</span>
+            </div>
+
+            <form id="studentForm">
+
+                <input type="hidden" id="recordId">
+
+                <div class="form-grid">
+
+                    <label>
+                        Student ID
+                        <input
+                            type="text"
+                            id="student_id"
+                            placeholder="e.g. 24-00162"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Full Name
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="e.g. Juan Dela Cruz"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Program
+                        <input
+                            type="text"
+                            id="program"
+                            placeholder="e.g. BSIT"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Year
+                        <select id="year" required>
+                            <option value="">Select year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="5">5th Year</option>
+                            <option value="6">6th Year</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Section
+                        <input
+                            type="text"
+                            id="section"
+                            placeholder="e.g. A"
+                            required
+                        >
+                    </label>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn primary"
+                        id="saveButton">
+                        Save Student
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn secondary hidden"
+                        id="cancelEdit">
+                        Cancel Edit
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="btn text-btn"
+                        id="clearForm">
+                        Clear Form
+                    </button>
+
+                </div>
+            </form>
+        </section>
+
+        <!-- Student records table -->
+        <section class="panel records-panel">
+
+            <div class="panel-heading records-heading">
+
+                <div>
+                    <h3>Student Records</h3>
+                    <p>Search, edit or delete a student record.</p>
+                </div>
+
+                <label class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search name or ID..."
+                    >
+                </label>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Program</th>
+                            <th>Year</th>
+                            <th>Section</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Loading student records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <span id="tableStatus">
+                    Loading records...
+                </span>
+
+                <button
+                    type="button"
+                    class="btn secondary small"
+                    id="refreshButton">
+                    Refresh
+                </button>
+            </div>
+
+        </section>
+
+        <footer>
+            StudentHub | Final Practical Activity in Advanced Database
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
